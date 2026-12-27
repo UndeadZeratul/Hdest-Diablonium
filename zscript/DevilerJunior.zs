@@ -821,17 +821,21 @@ class HDWimpyFireBall:HDFireball{
 						inittz=tracer.pos.z;
 						initpos=tracer.pos-pos;
 
-						name skull = 'FlyingSkull';
+						Array<name> headlessMobClasses;
+
+						headlessMobClasses.push('Balor');
+						headlessMobClasses.push('FlyingSkull');
+						headlessMobClasses.push('FlySpitter');
+						headlessMobClasses.push('FlyZapper');
+						headlessMobClasses.push('Hatchling');
+						headlessMobClasses.push('Putto');
+						headlessMobClasses.push('SpiderDemon');
+						headlessMobClasses.push('Yokai');
+
 						//HEAD SHOT
 						if(
 							pos.z-tracer.pos.z>tracer.height*0.8
-							&&!(tracer is "FlyZapper")
-							&&!(tracer is "Spiderdemon")
-							&&!(tracer is "Balor")
-							&&!(tracer is "FlySpitter")
-							&&!(tracer is skull)
-							&&!(tracer is "Putto")
-							&&!(tracer is "Yokai")
+							&& !HDCore.isAnyChildClass(tracer.getClass(), headlessMobClasses)
 						){
 							if(hd_debug)A_Log("HEAD SHOT");
 							bpiercearmor=true;
